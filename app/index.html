@@ -1,0 +1,319 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ágora Debates: debates organizados por tópico</title>
+<meta name="description" content="Ágora: debates organizados por tópico, sobre qualquer assunto. Cada conversa é uma pergunta com argumentos e fontes, com apelido no lugar do nome e moderação feita pelos próprios usuários.">
+<meta name="robots" content="noai, noimageai">
+<script>window.APP_NOME="agora"</script><script src="../config.js?v=5"></script><script>window.IA_SEM_CHIP=1</script><script src="../claude-shim.js?v=34"></script><script src="../instalar.js?v=3" defer></script>
+<link rel="manifest" href="manifest.webmanifest?v=2"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#F4F2FB" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F1320" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F4F2FB;--card:#FFFFFF;--ink:#1A1F2B;--muted:#585F73;--line:#E0DCEE;--pri:#3A3B9C;--pri-ink:#FFFFFF;--acc:#E0A100;--acc-ink:#2A1E00;--soft:#EAEDF4;--ok:#1B7345;--okbg:#DDF1E4;--bad:#B3261E;--badbg:#FBE3E1;--warnbg:#FFF0CC;--acc:#F2A900;
+--shadow:0 1px 2px rgba(31,42,68,.06),0 10px 28px rgba(31,42,68,.09);--fd:'Sora',system-ui,sans-serif;--fb:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1320;--card:#181E31;--ink:#E9ECF4;--muted:#A3ACC0;--line:#283050;--pri:#8E8CF0;--pri-ink:#0B1226;--acc:#F2BC2E;--acc-ink:#2A1E00;--soft:#20284A;--ok:#6FD39A;--okbg:#14301F;--bad:#FF8A80;--badbg:#3A1A18;--warnbg:#3A2F10;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb)}
+button,input,textarea,select{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#2A2C86,#7B3FB0 60%,#C2477F);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+header.top h1{flex:1;margin:0;font:700 18px/1.2 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:inherit;display:grid;place-items:center;font-size:20px;cursor:pointer}
+.ib:focus-visible,.btn:focus-visible,.chip:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:grid;gap:8px}
+.card h2,.card h3{margin:0;font:700 17px/1.3 var(--fd)}
+.muted{color:var(--muted);font-size:14px}.small{font-size:13px}
+.btn{min-height:48px;padding:0 18px;border-radius:14px;border:0;background:linear-gradient(135deg,#3A3B9C,#6B3FB0);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(58,59,156,.3)}
+.btn.acc{background:linear-gradient(135deg,#FFC21A,#FF8A1F);color:#2A1500;box-shadow:0 4px 12px rgba(255,138,31,.35)}.btn.ghost{background:transparent;color:var(--pri);border:2px solid var(--pri);box-shadow:none}.btn.bad{background:var(--bad);color:#fff}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.faixa{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.faixa .sala{flex:0 0 150px;scroll-snap-align:start}
+.pdia{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));color:#fff;border:0}.pdia h2{font-size:20px;margin:8px 0}.pdia .tag{background:rgba(255,255,255,.22);color:#fff}.pdia .muted{color:rgba(255,255,255,.92)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sala{background:color-mix(in srgb,var(--c) 13%,var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-top:6px solid var(--c);border-radius:16px;padding:12px;text-align:left;cursor:pointer;display:grid;gap:4px;min-height:96px;box-shadow:var(--shadow)}
+.sala b{font:700 15px/1.25 var(--fd)}.sala span{font-size:13px;color:var(--muted)}.sala i{font-style:normal;font-size:24px}
+.topico{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--pri));border-radius:14px;padding:12px;text-align:left;cursor:pointer;display:grid;gap:4px;width:100%}
+.topico b{font-weight:700}
+input[type=text],input[type=url],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);min-height:46px}
+textarea{resize:vertical;min-height:110px}
+label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.card>.tag,.resp>.tag{justify-self:start}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:600}
+.aviso{background:var(--warnbg);border-radius:12px;padding:10px 12px;font-size:14px}
+.resp{border-left:3px solid var(--line);padding-left:12px;display:grid;gap:4px}.filhas{margin:10px 0 0 14px;padding-left:10px;border-left:3px solid var(--line);display:grid;gap:10px}.filha{display:grid;gap:4px}.rpa{font-size:13px;color:var(--muted)}.rpa b{color:var(--ink)}.bnr{background:var(--soft);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+details.fold{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px}
+details.fold>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:700}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--soft);font-weight:800}
+details.fold[open]>summary::before{content:"−"}
+details.fold>div{padding:0 0 12px;display:grid;gap:6px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:var(--pri);color:var(--pri-ink);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);text-align:center}
+.mdl{position:fixed;inset:0;z-index:50;background:rgba(10,14,28,.6);display:grid;place-items:center;padding:16px}
+.mdl>div{background:var(--card);border-radius:18px;padding:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;display:grid;gap:10px}
+.sr{position:absolute;left:-9999px}
+.hero{background:linear-gradient(135deg,#2A2C86,#7B3FB0 65%,#C2477F);color:#fff;border:0}.hero h2{font-size:21px}.hero .muted{color:rgba(255,255,255,.92)}
+.hero details.fold{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}.hero details.fold>summary::before{background:rgba(255,255,255,.28)}
+.salahd{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff;border:0}.salahd .muted,.salahd span{color:rgba(255,255,255,.95)}
+.chip[aria-pressed=true]{box-shadow:0 3px 10px rgba(58,59,156,.35)}
+.lados{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--soft)}.lados i{display:block}.lf{background:#2E7D5B}.lc{background:#B5651D}
+.pos-f{background:var(--okbg);color:var(--ok)}.pos-c{background:#FBE8D3;color:#8A4B10}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pos-c{background:#3A2A14;color:#F2B36B}}
+/* cabeçalho claro, só os ícones coloridos */
+header.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+header.top h1{color:var(--ink)}
+.ib{border:1px solid var(--line);background:var(--card);color:var(--pri)}
+
+/* ---- visual de rede social ---- */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{padding-top:10px}
+header.top h1{font:800 20px/1.1 var(--fd);letter-spacing:-.3px}
+.av{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 17px var(--fd);text-transform:uppercase}
+.av.s{width:32px;height:32px;font-size:14px}
+.ph{display:flex;align-items:center;gap:10px}.ph b{display:block;line-height:1.2}.ph>div{display:grid}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:0 0 72px;background:none;border:0;padding:0;display:grid;justify-items:center;gap:5px;cursor:pointer;scroll-snap-align:start;color:var(--ink)}
+.st i{font-style:normal;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--card);border:3px solid transparent;background-clip:padding-box;position:relative;box-shadow:0 0 0 3px var(--c)}
+.st.novo i{box-shadow:0 0 0 3px var(--line);color:var(--pri);font:300 34px var(--fd)}
+.st b{font:600 12px/1.2 var(--fd);text-align:center;max-width:72px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.compose{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;cursor:pointer;text-align:left;box-shadow:var(--shadow);color:var(--muted)}
+.busca{border-radius:999px!important;padding-left:16px!important}
+.post{display:grid;gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;box-shadow:var(--shadow)}
+.post .pt{font:700 17px/1.3 var(--fd);display:block}
+.post .px{color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.post .pf{display:flex;gap:16px;color:var(--muted);font-size:14px;font-weight:600;padding-top:6px;border-top:1px solid var(--line)}
+.post .ph .pill{margin-left:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--ink);white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}.abas .chip{white-space:nowrap}
+nav.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+nav.nav button{background:none;border:0;min-height:52px;display:grid;justify-items:center;align-content:center;gap:1px;font:600 11px var(--fb);color:var(--muted);cursor:pointer;border-radius:12px}
+nav.nav button span{font-size:22px;line-height:1}
+nav.nav button[aria-current=page]{color:var(--pri)}
+nav.nav button.mais span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFC21A,#FF8A1F);color:#2A1500;font:400 30px var(--fd);box-shadow:0 4px 12px rgba(255,138,31,.4)}
+nav.nav button.mais{color:var(--ink)}
+.resp .ph{margin-bottom:2px}
+@media (min-width:760px){nav.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style></head><body>
+<header class="top"><button class="ib" data-act="voltar" aria-label="Voltar uma tela" id="bk">←</button><button class="ib" data-act="inicio" aria-label="Ir para o início">⌂</button><h1 id="ttl">Ágora Debates</h1><button class="ib" data-iaauth="1" aria-label="Entrar ou ver sua conta">👤</button><button class="ib" data-act="regras" aria-label="Regras e ajuda">⚙</button></header>
+<div id="app"></div><nav class="nav" aria-label="Navegação"><button data-act="inicio" data-n="home"><span aria-hidden="true">🏠</span>Início</button><button data-act="salas" data-n="salas"><span aria-hidden="true">🗂️</span>Salas</button><button class="mais" data-act="novo" data-n="novo" aria-label="Novo tópico"><span aria-hidden="true">+</span>Novo</button><button data-act="juri" data-n="juri"><span aria-hidden="true">⚖️</span>Júri</button><button data-act="minhas" data-n="minhas"><span aria-hidden="true">👤</span>Meus</button></nav><div id="toast" role="status" hidden></div><div id="mdl"></div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const logado=()=>!window.IA_AUTH||IA_AUTH.logado();
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{e.hidden=true},3200)}
+const SALAS=[
+ {id:'eco-br',c:'#1E9E5A',e:'📈',n:'Economia do Brasil',d:'Juros, inflação, impostos, emprego e contas públicas.'},
+ {id:'pol-br',c:'#5B4BD6',e:'🏛️',n:'Política do Brasil',d:'Governo, Congresso, eleições e políticas públicas.'},
+ {id:'mundo',c:'#0E9AA7',e:'🌍',n:'Relações internacionais',d:'Países, acordos, conflitos e diplomacia.'},
+ {id:'eco-mundo',c:'#E09B00',e:'💱',n:'Economia mundial',d:'Comércio, moedas, bancos centrais e crises.'},
+ {id:'leis',c:'#9B3FB5',e:'⚖️',n:'Leis e justiça',d:'Reformas, decisões dos tribunais e direitos.'},
+ {id:'ciencia',c:'#1A8FE0',e:'🔬',n:'Ciência e tecnologia',d:'Descobertas, saúde, inteligência artificial e o futuro.'},
+ {id:'sociedade',c:'#E8604A',e:'🧭',n:'Sociedade e cultura',d:'Educação, costumes, trabalho, religião e cultura.'},
+ {id:'livre',c:'#5F6B85',e:'💬',n:'Conversa livre',d:'Qualquer assunto, respeitando as regras.'}];
+const COLS=['agsl','agpo','agrx','agdn','agjv'];
+let DB=null,UID=null,ISADM=false,MOD=[],M={},ALL={},S={v:'home',sala:'',post:'',q:'',ord:'novo',pf:'all',pos:'n'},PEND=null,HIST=[];
+COLS.forEach(c=>{M[c]=lsg('ag_'+c,[]);ALL[c]=M[c].slice()});
+const apelido=()=>lsg('ag_ap','')||'';
+function gravaAp(v){lss('ag_ap',v);if(DB&&UID){try{DB.collection('agap').doc(UID).set({ap:v,at:Date.now()}).catch(()=>{})}catch(e){}}contaBtn()}
+async function lerAp(){if(!(DB&&UID))return;try{const d=await DB.collection('agap').doc(UID).get();const a=d.exists?String((d.data()||{}).ap||''):'';if(apOk(a)&&a!==apelido())lss('ag_ap',a);else if(!d.exists&&apOk(apelido()))gravaAp(apelido())}catch(e){}}
+function contaBtn(){const b=document.querySelector('header.top [data-iaauth]');if(!b)return;const a=apelido(),on=logado()&&window.IA_AUTH&&apOk(a);if(on){const h=PALA[hash(a)%PALA.length],k=a.trim().charAt(0).toUpperCase();if(b.dataset.ap!==a){b.dataset.ap=a;b.innerHTML='<span class="av s" style="background:'+h+';color:#fff!important;font-weight:700">'+esc(k)+'</span>';b.setAttribute('aria-label','Sua conta: '+a+'. Toque para sair.')}}else if(b.dataset.ap){delete b.dataset.ap;b.textContent='👤';b.setAttribute('aria-label','Entrar ou ver sua conta')}}
+let PEDIU=0;function pedeAp(){if(PEDIU||!logado()||apOk(apelido()))return;PEDIU=1;exigeApelido()}
+function apOk(a){a=String(a||'').trim();return a.length>=3&&a.length<=24&&/^[\p{L}\p{N} ._-]+$/u.test(a)}
+function ago(t){const s=Math.max(1,Math.round((Date.now()-t)/1000));if(s<60)return 'agora';const m=Math.round(s/60);if(m<60)return 'há '+m+' min';const h=Math.round(m/60);if(h<24)return 'há '+h+' h';const d=Math.round(h/24);return d<30?'há '+d+' d':new Date(t).toLocaleDateString('pt-BR')}
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const uid=()=>UID||lsg('ag_uid','')||(lss('ag_uid','l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),lsg('ag_uid',''));
+/* ---- nuvem ---- */
+async function nuvem(){
+ try{if(window.claude&&claude.use)DB=await claude.use('dbany')}catch(e){DB=null}
+ UID=window.IA_NUVEM_UID||null;await carregar()}
+async function carregar(){
+ for(const c of COLS){let L=[];
+  if(DB){try{const sn=await DB.collection(c).get();sn.forEach(d=>{((d.data()||{}).itens||[]).forEach(x=>{if(x&&x.id)L.push(Object.assign({},x,{ow:x.ow||d.id}))})})}catch(e){}}
+  const ids=new Set(L.map(x=>x.id+'|'+(x.ow||'')));M[c].forEach(m=>{const o=Object.assign({},m,{ow:m.ow||uid()});if(!ids.has(o.id+'|'+o.ow))L.push(o)});
+  ALL[c]=L}
+ try{if(DB){const d=await DB.collection('config').doc('mod').get();MOD=d.exists?((d.data()||{}).itens||[]):[]}}catch(e){}
+ await chkAdm();await lerAp();render();pedeAp()}
+async function chkAdm(){ISADM=false;try{const u=window.firebase&&firebase.auth&&firebase.auth().currentUser;if(!u||u.isAnonymous)return;
+  const em=String(u.email||'').toLowerCase();if(['leomargoncalvesdasilva@gmail.com','leomargoncalves@mpf.mp.br','leomargoncalves25@gmail.com','leomargoncalves25@yahoo.com'].includes(em)){ISADM=true;return}
+  const d=await firebase.firestore().collection('admins').doc(u.uid).get();if(d.exists)ISADM=true}catch(e){}}
+function salvarMod(){if(DB&&ISADM){try{DB.collection('config').doc('mod').set({itens:MOD.slice(-2000)}).then(()=>{},()=>toast('Não consegui gravar agora. Tente de novo.'))}catch(e){}}}
+function salvar(c){lss('ag_'+c,M[c]);
+ if(DB&&UID){try{DB.collection(c).doc(UID).set({itens:M[c].slice(-400)}).catch(()=>{})}catch(e){}}
+ const o=uid();ALL[c]=ALL[c].filter(x=>(x.ow||'')!==o).concat(M[c].map(m=>Object.assign({},m,{ow:o})))}
+/* ---- regras de exibição ---- */
+function votos(id){const L=ALL.agjv.filter(v=>v.id===id);return{k:L.filter(v=>v.v==='k').length,r:L.filter(v=>v.v==='r').length}}
+const modv=id=>{const m=MOD.filter(x=>x.id===id).pop();return m?m.v:''};
+function removido(p){const m=modv(p.id);if(m==='r')return true;if(m==='k')return false;const v=votos(p.id);return v.r>=3&&v.r>v.k}
+function mantido(p){const m=modv(p.id);if(m)return m==='k';const v=votos(p.id);return v.k>=3&&v.k>v.r}
+const dens=id=>ALL.agdn.filter(d=>d.id===id);
+const posts=()=>ALL.agpo.filter(p=>!removido(p));
+const salasUser=()=>ALL.agsl.filter(s=>modv(s.id)!=='r');
+const PAL=['#1E9E5A','#5B4BD6','#0E9AA7','#E09B00','#9B3FB5','#1A8FE0','#E8604A','#D6457F'];
+const todasSalas=()=>SALAS.map(s=>({id:s.id,c:s.c,e:s.e,n:s.n,d:s.d})).concat(salasUser().map(s=>({id:s.id,c:PAL[hash(s.id)%PAL.length],e:'💬',n:s.nome,d:s.desc||'Sala criada por um usuário.',user:1})));
+const salaDe=id=>todasSalas().find(s=>s.id===id)||{id,c:'#5F6B85',e:'💬',n:'Sala',d:''};
+const topicos=sala=>posts().filter(p=>!p.re&&(!sala||p.sala===sala));
+const respostas=id=>posts().filter(p=>p.re===id).sort((a,b)=>a.at-b.at);
+const ultimo=p=>Math.max(p.at,...respostas(p.id).map(r=>r.at));
+const rx=(id,k)=>ALL.agrx.filter(r=>r.id===id&&r.k===k).length;
+const meuRx=(id,k)=>M.agrx.some(r=>r.id===id&&r.k===k);
+function linkOk(u){try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}}
+/* ---- telas ---- */
+function titulo(t){const e=$('#ttl');if(e)e.textContent=t}
+function barra(){return `<div class="aviso" role="note"><b>Aqui você usa apelido.</b> O Ágora não mostra seu nome nem seu endereço. Mas ele não esconde nem ajuda crime: se houver crime, será comunicado às autoridades.</div>`}
+const PALA=['#1E9E5A','#5B4BD6','#0E9AA7','#D98A00','#9B3FB5','#1A8FE0','#E8604A','#D6457F'];
+function av(ap,cl){const n=String(ap||'Anônimo').trim();return `<span class="av${cl?' '+cl:''}" style="background:${PALA[hash(n)%PALA.length]}" aria-hidden="true">${esc(n.charAt(0)||'?')}</span>`}
+function cab(ap,t){return `<div class="ph">${av(ap)}<div><b>${esc(ap||'Anônimo')}</b><span class="muted small">${ago(t)}</span></div></div>`}
+function topLi(p,mostraSala){const n=respostas(p.id).length,s=salaDe(p.sala),u=rx(p.id,'u');
+ return `<button class="post" style="--c:${s.c}" data-top="${esc(p.id)}"><span class="ph">${av(p.ap)}<span style="display:grid"><b>${esc(p.ap||'Anônimo')}</b><span class="muted small">${ago(p.at)}</span></span>${mostraSala?`<span class="pill">${esc(s.e+' '+s.n)}</span>`:''}</span><span class="pt">${esc(p.t)}</span>${p.x?`<span class="px">${esc(String(p.x).slice(0,240))}</span>`:''}<span class="pf"><span>💬 ${n}</span><span>👍 ${u}</span>${p.fonte?'<span>🔗 fonte</span>':''}</span></button>`}
+function ordena(L){const o=S.ord;return L.slice().sort((a,b)=>o==='util'?((rx(b.id,'u')-rx(b.id,'n'))-(rx(a.id,'u')-rx(a.id,'n')))||(b.at-a.at):o==='resp'?(respostas(b.id).length-respostas(a.id).length)||(b.at-a.at):ultimo(b)-ultimo(a))}
+function ordBar(){return `<div class="abas" role="group" aria-label="Ordenar"><button class="chip" data-ord="novo" aria-pressed="${S.ord==='novo'}">Recentes</button><button class="chip" data-ord="util" aria-pressed="${S.ord==='util'}">Mais úteis</button><button class="chip" data-ord="resp" aria-pressed="${S.ord==='resp'}">Mais respondidos</button></div>`}
+function vHome(){titulo('Ágora Debates');
+ const q=norm(S.q),achados=q?topicos().filter(p=>norm(p.t+' '+p.x).includes(q)):[];
+ const cont=s=>topicos(s.id).length;
+ const TL=topicos().slice().sort((a,b)=>a.at-b.at||String(a.id).localeCompare(String(b.id))),pd=TL.length?TL[Math.floor(Date.now()/864e5)%TL.length]:null,pds=pd?salaDe(pd.sala):null;
+ return `<main>
+ <details class="fold"><summary>O que é o Ágora</summary><div><p class="muted" style="margin:0"><b>Debates organizados por tópico, sobre qualquer assunto.</b> Aqui cada conversa é um tópico: uma pergunta, os argumentos e as fontes, tudo junto e fácil de achar. Crie a sala que quiser, use apelido e deixe a moderação com um júri sorteado.</p><details class="fold"><summary>O que é diferente aqui</summary><div><span><b>Tópicos, não feed.</b> Nada de rolar sem fim: cada assunto fica em uma página, com as respostas organizadas.</span><span><b>Argumento vale mais que fama.</b> Em vez de curtidas e seguidores, você marca "Útil" e "Falta fonte".</span><span><b>Dois lados à vista.</b> Cada resposta é marcada como a favor, contra ou pergunta, e o tópico mostra quantas há de cada.</span><span><b>Sem lado.</b> Ninguém decide o que é verdade: o júri sorteado só confere se as regras foram cumpridas.</span><span><b>Apelido.</b> A conversa fica no assunto, não na pessoa.</span></div></details><details class="fold"><summary>Apelido e privacidade</summary><div><span>Aqui você usa apelido. O Ágora não mostra seu nome nem seu endereço. Mas ele não esconde nem ajuda crime: se houver crime, será comunicado às autoridades.</span></div></details></div></details>
+ <div class="card" style="gap:4px;border-left:6px solid var(--pri)"><b style="font-family:var(--fd)">Espaço aberto, regras claras</b><span class="muted" style="font-size:14px">Cada pessoa fala dentro da sua liberdade de expressão, a Justiça decide o que deve sair do ar e o Ágora cumpre as duas coisas. Não julgamos pessoas nem ideias: o júri só confere se as regras foram violadas. <a href="../termos.html" style="color:var(--pri);font-weight:600">Ver os Termos</a></span></div>
+ <button class="compose" data-act="novo"><span class="av s" style="background:${PALA[hash(apelido()||'x')%PALA.length]}">${esc((apelido()||'?').charAt(0))}</span><span>Qual assunto você quer debater?</span></button>
+ <label class="sr" for="bq">Buscar tópicos</label><input id="bq" class="busca" type="text" placeholder="🔍 Buscar nos tópicos…" value="${esc(S.q)}" autocomplete="off">
+ ${q?`<div class="card"><h3>${achados.length} resultado${achados.length===1?'':'s'}</h3>${achados.length?achados.map(p=>topLi(p,1)).join(''):'<span class="muted">Nada encontrado. Que tal abrir um tópico novo?</span>'}</div>`:''}
+ ${pd?`<div class="card pdia" style="--c:${pds.c}"><span class="tag">🔥 Pergunta do dia · ${esc(pds.e+' '+pds.n)}</span><h2>${esc(pd.t)}</h2><div class="row"><button class="btn acc" data-top="${esc(pd.id)}">Dar minha opinião</button><span class="muted small">${respostas(pd.id).length} resposta${respostas(pd.id).length===1?'':'s'}</span></div></div>`:''}
+ <div class="stories" aria-label="Salas"><button class="st novo" data-act="novasala" aria-label="Criar sala"><i aria-hidden="true">+</i><b>Criar sala</b></button>${todasSalas().map(s=>`<button class="st" style="--c:${s.c}" data-sala="${esc(s.id)}"><i aria-hidden="true">${s.e}</i><b>${esc(s.n)}</b></button>`).join('')}</div>
+ ${ordBar()}
+ <div style="display:grid;gap:8px">${ordena(topicos()).slice(0,20).map(p=>topLi(p,1)).join('')||'<div class="card"><span class="muted">Ainda não há tópicos. Abra uma sala e comece o primeiro.</span></div>'}</div>
+ <div class="row"><button class="chip" data-act="regras">📜 Regras e apelido</button>${ISADM?'<button class="chip" data-act="adm">🛡️ Administração</button>':''}</div>
+ </main>`}
+function vSalas(){titulo('Salas');const cont=s=>topicos(s.id).length;
+ return `<main><div class="row sp"><h2 style="margin:0;font:700 18px var(--fd)">Todas as salas</h2><button class="btn acc" data-act="novasala">+ Criar sala</button></div><div class="grid">${todasSalas().map(s=>`<button class="sala" style="--c:${s.c}" data-sala="${esc(s.id)}"><i aria-hidden="true">${s.e}</i><b>${esc(s.n)}</b><span>${cont(s)} tópico${cont(s)===1?'':'s'}</span></button>`).join('')}</div></main>`}
+function vSala(){const s=salaDe(S.sala);titulo(s.n);const L=ordena(topicos(s.id));
+ return `<main><div class="card salahd" style="--c:${s.c}"><h2>${s.e} ${esc(s.n)}</h2><span>${esc(s.d)}</span><div class="row"><button class="btn acc" data-act="novo">+ Novo tópico</button></div></div>${ordBar()}
+ <div style="display:grid;gap:8px">${L.map(p=>topLi(p,0)).join('')||'<div class="card"><span class="muted">Nenhum tópico aqui ainda. Seja a primeira pessoa a abrir um.</span></div>'}</div></main>`}
+function vPost(){const p=ALL.agpo.find(x=>x.id===S.post);if(!p||removido(p)){S.v='home';return vHome()}
+ titulo('Tópico');const s=salaDe(p.sala),R0=respostas(p.id),f=linkOk(p.fonte),n=k=>R0.filter(r=>(r.pos||'n')===k).length,tot=n('f')+n('c'),pf=S.pf||'all',R=pf==='all'?R0:R0.filter(r=>(r.pos||'n')===pf);
+ return `<main><div class="card" style="--c:${s.c};border-top:6px solid var(--c)"><span class="tag" style="background:color-mix(in srgb,var(--c) 18%,var(--card))">${esc(s.e+' '+s.n)}</span>${cab(p.ap,p.at)}<h2>${esc(p.t)}</h2><div class="txt">${esc(p.x)}</div>
+ ${f?`<span class="muted small">Fonte: <a href="${esc(f)}" target="_blank" rel="noopener noreferrer">${esc(f.replace(/^https?:\/\//,'').slice(0,60))}</a></span>`:''}
+ ${acoes(p)}</div>
+ <h3 style="margin:4px 0 0;font:700 17px var(--fd)">${R0.length} resposta${R0.length===1?'':'s'}</h3>
+ ${tot?`<div class="card"><div class="lados" role="img" aria-label="${n('f')} a favor e ${n('c')} contra"><i style="flex:${n('f')||0.0001}" class="lf"></i><i style="flex:${n('c')||0.0001}" class="lc"></i></div><div class="row sp small"><span><b>${n('f')}</b> a favor</span><span><b>${n('c')}</b> contra</span></div></div>`:''}
+ ${R0.length?`<div class="row" role="group" aria-label="Filtrar respostas">${[['all','Todas',R0.length],['f','👍 A favor',n('f')],['c','👎 Contra',n('c')],['p','❓ Perguntas',n('p')],['n','💬 Outras',n('n')]].map(a=>`<button class="chip" data-pf="${a[0]}" aria-pressed="${pf===a[0]}">${a[1]} ${a[2]}</button>`).join('')}</div>`:''}
+ ${R.filter(r=>pf!=='all'||!r.rp||!R0.some(x=>x.id===r.rp)).map(r=>{const fh=pf==='all'?R0.filter(x=>x.rp===r.id):[];return `<div class="card"><div class="resp">${cab(r.ap,r.at)}<span class="tag pos-${esc(r.pos||'n')}">${esc(POS[r.pos||'n'])}</span>${r.rn&&pf!=='all'?`<span class="rpa">Respondendo a <b>${esc(r.rn)}</b></span>`:''}<div class="txt">${esc(r.x)}</div>${acoes(r,1)}</div>${fh.length?`<details class="fold" style="margin-top:10px"${S.ab&&S.ab[r.id]?' open':''} data-ab="${esc(r.id)}"><summary>${fh.length} resposta${fh.length===1?'':'s'} a esta</summary><div class="filhas">${fh.map(x=>`<div class="filha">${cab(x.ap,x.at)}<span class="tag pos-${esc(x.pos||'n')}">${esc(POS[x.pos||'n'])}</span><span class="rpa">Respondendo a <b>${esc(x.rn||r.ap||'Anônimo')}</b></span><div class="txt">${esc(x.x)}</div>${acoes(x,1)}</div>`).join('')}</div></details>`:''}</div>`}).join('')}
+ <div class="card" id="cx"><h3>${S.rpTo&&R0.some(x=>x.id===S.rpTo)?'Sua resposta a '+esc((R0.find(x=>x.id===S.rpTo)||{}).ap||'Anônimo'):'Sua resposta'}</h3>${S.rpTo&&R0.some(x=>x.id===S.rpTo)?`<div class="bnr"><span>Respondendo a: “${esc(String((R0.find(x=>x.id===S.rpTo)||{}).x||'').slice(0,90))}…”</span><button class="chip" data-rcancel="1">Fechar</button></div>`:''}<div class="row" role="group" aria-label="Sua posição">${[['f','👍 A favor'],['c','👎 Contra'],['p','❓ Pergunta'],['n','💬 Comentário']].map(a=>`<button class="chip" data-pos="${a[0]}" aria-pressed="${(S.pos||'n')===a[0]}">${a[1]}</button>`).join('')}</div><label class="sr" for="rt">Resposta</label><textarea id="rt" placeholder="Responda ao argumento, não à pessoa. Se puder, cite a fonte." maxlength="2000"></textarea><div class="row"><button class="btn" data-resp="${esc(p.id)}">Responder</button></div></div></main>`}
+function acoes(p,rb){const mine=(p.ow||'')===uid();
+ return `<div class="row">${rb?`<button class="chip" data-rto="${esc(p.id)}">↩️ Responder</button>`:''}<button class="chip" data-rx="u|${esc(p.id)}" aria-pressed="${meuRx(p.id,'u')}">👍 Útil ${rx(p.id,'u')||''}</button><button class="chip" data-rx="n|${esc(p.id)}" aria-pressed="${meuRx(p.id,'n')}">👎 Não útil ${rx(p.id,'n')||''}</button><button class="chip" data-rx="f|${esc(p.id)}" aria-pressed="${meuRx(p.id,'f')}">🔎 Falta fonte ${rx(p.id,'f')||''}</button>${mine?`<button class="chip" data-apagar="${esc(p.id)}">Apagar</button>`:`<button class="chip" data-den="${esc(p.id)}">🚩 Denunciar</button>`}</div>`}
+function vNovo(){titulo('Novo tópico');const sel=S.sala||SALAS[0].id;
+ return `<main><div class="card"><h2>Novo tópico</h2>${barra()}
+ <label>Sala<select id="ns">${todasSalas().map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.e+' '+s.n)}</option>`).join('')}</select></label>
+ <label>Título<input id="nt" type="text" maxlength="120" placeholder="Uma pergunta ou afirmação clara"></label>
+ <label>Texto<textarea id="nx" maxlength="3000" placeholder="Explique seu ponto. Argumentos com dados e fontes ajudam a conversa."></textarea></label>
+ <label>Fonte (opcional)<input id="nf" type="url" placeholder="https://…" autocomplete="off"></label>
+ <div class="row"><button class="btn" data-act="publicar">Publicar</button><button class="btn ghost" data-act="voltar">Fechar</button></div></div></main>`}
+function vNovaSala(){titulo('Criar sala');
+ return `<main><div class="card"><h2>Criar sala</h2><span class="muted">Qualquer assunto vale, desde que siga as regras. Salas que violam as regras podem ser denunciadas e retiradas pelo júri.</span>
+ <label>Nome da sala<input id="sn" type="text" maxlength="40" placeholder="Ex.: Reforma tributária"></label>
+ <label>Descrição curta<input id="sd" type="text" maxlength="120" placeholder="Sobre o que se conversa aqui"></label>
+ <div class="row"><button class="btn" data-act="gravarsala">Criar sala</button><button class="btn ghost" data-act="voltar">Fechar</button></div></div></main>`}
+function vMinhas(){titulo('Meus tópicos');const L=M.agpo.slice().sort((a,b)=>b.at-a.at);
+ return `<main><div class="card"><h2>Meus tópicos e respostas</h2><span class="muted">Só você vê esta lista. Apagar tira o conteúdo do Ágora.</span></div>${L.map(p=>`<div class="card"><b>${esc(p.re?'Resposta':p.t)}</b><div class="txt muted">${esc(String(p.x).slice(0,160))}</div><span class="muted small">${ago(p.at)}</span><div class="row"><button class="chip" data-top="${esc(p.re||p.id)}">Abrir</button><button class="chip" data-apagar="${esc(p.id)}">Apagar</button></div></div>`).join('')||'<div class="card"><span class="muted">Você ainda não publicou nada.</span></div>'}</main>`}
+function pendentes(){const me=uid(),meu=new Set(M.agjv.map(v=>v.id)),
+ ids=[...new Set(ALL.agdn.map(d=>d.id))].filter(id=>{const p=ALL.agpo.find(x=>x.id===id);if(!p||removido(p)||mantido(p))return false;if((p.ow||'')===me||meu.has(id))return false;if(ALL.agdn.some(d=>d.id===id&&(d.ow||'')===me))return false;return true});
+ return ids.sort((a,b)=>hash(me+a)-hash(me+b)).slice(0,3).map(id=>ALL.agpo.find(x=>x.id===id))}
+function vJuri(){titulo('Júri popular');const L=pendentes();
+ return `<main><div class="card"><h2>⚖️ Júri popular</h2><p class="muted" style="margin:0">Você foi sorteado para julgar conteúdos denunciados. <b>Não julgue se concorda ou discorda da opinião.</b> Julgue só se o conteúdo viola as regras (crime, discriminação, ofensa pessoal, incentivo a suicídio ou a crime, golpe, conteúdo sexual ou violento). Opinião política, mesmo forte, é permitida.</p></div>
+ ${L.map(p=>{const D=dens(p.id);return `<div class="card"><span class="tag">${esc(salaDe(p.sala).e+' '+salaDe(p.sala).n)}</span>${p.re?'':`<b>${esc(p.t)}</b>`}<div class="txt">${esc(p.x)}</div><span class="muted small">Motivos citados: ${esc([...new Set(D.map(d=>d.m))].join(', '))}</span><div class="row"><button class="btn" data-jv="k|${esc(p.id)}">Pode ficar</button><button class="btn bad" data-jv="r|${esc(p.id)}">Retirar</button></div></div>`}).join('')||'<div class="card"><span class="muted">Nenhum caso para você julgar agora. Obrigado por participar.</span></div>'}
+ <span class="muted small">Um conteúdo é retirado quando pelo menos 3 jurados votam por retirar e eles são mais que os que votam por manter.</span></main>`}
+function vRegras(){titulo('Regras e ajuda');
+ return `<main><div class="card"><h2>Regras do Ágora</h2><span class="muted small">Versão do app: 7 dez, 13h</span>${barra()}</div>
+ <details class="fold" open><summary>O que não é permitido</summary><div><span>Crime de qualquer tipo, incentivo a crime, golpe ou fraude.</span><span>Xenofobia, racismo, homofobia, machismo e qualquer discriminação.</span><span>Incentivo a suicídio ou a automutilação.</span><span>Ameaça, ofensa pessoal, perseguição e divulgação de dados de outras pessoas.</span><span>Conteúdo sexual explícito ou violento e conteúdo que envolva menores.</span><span>Sexo e relacionamentos podem ser debatidos com respeito. Não é permitido conteúdo erótico ou explícito, oferta ou busca de programa, marcar encontros ou procurar parceiros pelo Ágora. O Ágora é para debater todos os assuntos, sem virar um espaço de um tema só.</span><span>Spam, propaganda e mensagens em massa.</span></div></details>
+ <details class="fold"><summary>Neutralidade</summary><div><span>O Ágora não toma partido nem tem lado. Qualquer opinião política ou econômica é bem-vinda, se for expressa sem violar as regras. A moderação é feita por usuários sorteados ao acaso, sem olhar a opinião de ninguém.</span></div></details>
+ <details class="fold"><summary>Apelido e privacidade</summary><div><span>Você usa um apelido, e o app não mostra seu nome nem seu endereço. Isso evita brigas pessoais. Seu e-mail e seu nome verdadeiro ficam na conta de login, que as outras pessoas não veem.</span><span>O anonimato não protege crime. Em caso de crime, comunicamos às autoridades e entregamos os dados que a lei exigir.</span></div></details>
+ <details class="fold"><summary>Só para maiores de 18 anos</summary><div><span>O Ágora é só para quem tem 18 anos ou mais. Quem for menor não deve usar.</span></div></details>
+ <details class="fold"><summary>Como funciona o júri</summary><div><span>Quando alguém denuncia um conteúdo, outros usuários sorteados votam se ele fica ou sai. Retirado só com pelo menos 3 votos e maioria. Quem é denunciado não vota no próprio caso.</span></div></details>
+ <div class="row"><a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="../termos.html">Termos de uso e privacidade</a></div>
+ <label>Seu apelido<input id="ap" type="text" maxlength="24" value="${esc(apelido())}" placeholder="3 a 24 letras ou números"></label>
+ <div class="row"><button class="btn" data-act="gravarap">Salvar apelido</button><button class="btn ghost" data-act="voltar">Fechar</button></div></main>`}
+function vAdm(){titulo('Administração');if(!ISADM){S.v='home';return vHome()}
+ const den=[...new Set(ALL.agdn.map(d=>d.id))].map(id=>ALL.agpo.find(x=>x.id===id)).filter(p=>p&&!modv(p.id)&&!removido(p)),
+ rem=MOD.filter(m=>m.v==='r').map(m=>m.id).filter((x,i,a)=>a.indexOf(x)===i),
+ rec=ALL.agpo.filter(p=>!removido(p)).sort((a,b)=>b.at-a.at).slice(0,25),
+ card=(p,bt)=>`<div class="card"><span class="tag">${esc(salaDe(p.sala).e+' '+salaDe(p.sala).n)}</span>${p.re?'<b>Resposta</b>':`<b>${esc(p.t)}</b>`}<div class="txt">${esc(String(p.x).slice(0,400))}</div><span class="muted small">${esc(p.ap||'Anônimo')} · ${ago(p.at)}${dens(p.id).length?' · '+dens(p.id).length+' denúncia(s): '+esc([...new Set(dens(p.id).map(d=>d.m))].join(', ')):''}</span><div class="row">${bt}</div></div>`;
+ return `<main><div class="card"><h2>🛡️ Administração</h2><span class="muted">Suas decisões valem mais que o júri e podem ser desfeitas. Só administradores veem esta tela.</span></div>
+ <details class="fold"><summary>Tópicos iniciais</summary><div><span>Cria 19 tópicos variados e alguns argumentos de exemplo (publicados como Equipe Ágora). Pode apertar uma vez só; não duplica.</span><button class="btn acc" data-act="semear">Criar tópicos iniciais</button></div></details>
+ <h3 style="margin:4px 0 0;font:700 17px var(--fd)">Denunciados (${den.length})</h3>
+ ${den.map(p=>card(p,`<button class="btn bad" data-adm="r|${esc(p.id)}">Remover</button><button class="btn" data-adm="k|${esc(p.id)}">Manter</button><button class="chip" data-top="${esc(p.re||p.id)}">Abrir</button>`)).join('')||'<div class="card"><span class="muted">Nenhuma denúncia pendente.</span></div>'}
+ <details class="fold"><summary>Últimos conteúdos (${rec.length})</summary><div>${rec.map(p=>card(p,`<button class="btn bad" data-adm="r|${esc(p.id)}">Remover</button><button class="chip" data-top="${esc(p.re||p.id)}">Abrir</button>`)).join('')}</div></details>
+ <details class="fold"><summary>Removidos (${rem.length})</summary><div>${rem.map(id=>{const p=ALL.agpo.find(x=>x.id===id),s=ALL.agsl.find(x=>x.id===id);return `<div class="card"><b>${esc(p?(p.re?'Resposta: '+String(p.x).slice(0,80):p.t):s?'Sala: '+s.nome:id)}</b><div class="row"><button class="chip" data-adm="u|${esc(id)}">Restaurar</button></div></div>`}).join('')||'<span class="muted">Nada removido.</span>'}</div></details>
+ <details class="fold"><summary>Salas criadas por usuários (${ALL.agsl.length})</summary><div>${ALL.agsl.map(s=>`<div class="card"><b>${esc(s.nome)}</b><span class="muted small">${esc(s.desc||'')}${modv(s.id)==='r'?' · REMOVIDA':''}</span><div class="row">${modv(s.id)==='r'?`<button class="chip" data-adm="u|${esc(s.id)}">Restaurar</button>`:`<button class="btn bad" data-adm="r|${esc(s.id)}">Remover sala</button>`}</div></div>`).join('')||'<span class="muted">Nenhuma sala criada ainda.</span>'}</div></details></main>`}
+const SEED_T=[["eco-br", "Os juros altos protegem ou atrapalham o Brasil?", "A Selic alta segura a inflação, mas encarece o crédito e a dívida pública. Qual lado pesa mais? Traga dados."], ["eco-br", "Vale a pena acabar com a escala 6x1?", "Menos dias de trabalho por semana: melhora a vida do trabalhador ou aumenta custos e empregos informais?"], ["eco-br", "Imposto sobre grandes fortunas: justo ou ineficaz?", "Taxar os mais ricos reduz a desigualdade ou só faz o dinheiro sair do país?"], ["pol-br", "O voto obrigatório deveria acabar?", "Votar é dever ou direito? O que acontece com a participação e com a qualidade do voto se for opcional?"], ["pol-br", "Reeleição para presidente, governadores e prefeitos: manter ou acabar?", "Dá continuidade a bons governos ou favorece quem já está no poder?"], ["pol-br", "Os ministros do STF deveriam ter mandato fixo?", "Hoje ficam até os 75 anos. Um mandato definido traria mais renovação ou mais influência política?"], ["mundo", "O Brasil deve escolher um lado (EUA, China, BRICS) ou ficar neutro?", "Qual postura rende mais comércio, investimento e respeito para o país?"], ["mundo", "Sanções econômicas contra países funcionam?", "Elas mudam o comportamento dos governos ou só punem a população?"], ["eco-mundo", "Uma moeda comum dos BRICS é possível?", "Seria uma alternativa ao dólar ou uma ideia sem base econômica?"], ["eco-mundo", "Bitcoin é reserva de valor ou bolha?", "Vale como proteção contra a inflação ou é só especulação?"], ["leis", "Maioridade penal aos 16 anos: sim ou não?", "Reduz a criminalidade ou só joga jovens num sistema que não recupera?"], ["leis", "Porte de armas: mais liberdade ou mais risco?", "O cidadão armado se protege melhor ou a violência aumenta? O que mostram os estudos?"], ["leis", "Descriminalizar as drogas ajuda ou atrapalha?", "Trata-se de saúde pública ou segurança pública? Que países servem de exemplo?"], ["ciencia", "A inteligência artificial vai tirar mais empregos do que criar?", "Quais profissões mudam primeiro e o que o trabalhador pode fazer a respeito?"], ["ciencia", "Energia nuclear: solução para o clima ou risco demais?", "Ela é limpa e estável ou cara e perigosa? O Brasil deveria investir mais?"], ["sociedade", "O celular deveria ser proibido nas escolas?", "Ajuda na atenção e na saúde dos alunos ou tira uma ferramenta de aprendizado?"], ["sociedade", "Home office ou presencial: qual funciona melhor?", "Produtividade, qualidade de vida e custo: quem ganha mais, o trabalhador ou a empresa?"], ["sociedade", "As cotas ainda são necessárias?", "Corrigem uma desigualdade real ou já cumpriram seu papel? Que alternativas existem?"], ["livre", "Qual assunto você acha que ninguém discute o suficiente?", "Abra o debate: diga o tema e por que ele merece mais atenção."]];
+const SEED_R={"1": [["f", "Escala menor tende a aumentar a produtividade por hora, e países que testaram jornadas mais curtas relataram menos afastamentos por doença."], ["c", "Para pequenos negócios o custo sobe rápido e pode virar demissão ou informalidade. Falta saber como seria a transição."]], "3": [["f", "Estudos mostram que a participação cai muito quando o voto é opcional e quem deixa de votar costuma ser o mais pobre."], ["c", "Obrigar a votar não garante voto consciente. Muita gente vota em branco, nulo ou sem saber em quem."]], "13": [["f", "Quem usa IA ganha escala. Historicamente tecnologia nova eliminou tarefas, mas criou funções que antes não existiam."], ["c", "Desta vez a mudança atinge trabalho intelectual e é mais rápida. O risco é a requalificação não acompanhar."]], "15": [["f", "Proibir reduz distração e conflitos. Escolas que testaram relataram mais atenção nas aulas."], ["p", "Alguém conhece estudo com dados sobre o efeito nas notas? Qual a diferença entre proibir e regular o uso?"]]};
+function semear(){if(!ISADM)return;const base=Date.now(),ap='Equipe Ágora';let n=0;
+ SEED_T.forEach((t,i)=>{const id='seed'+i;if(!M.agpo.some(p=>p.id===id)){M.agpo.push({id,sala:t[0],t:t[1],x:t[2],fonte:'',ap,at:base-i*3600000});n++}});
+ Object.keys(SEED_R).forEach(k=>SEED_R[k].forEach((r,j)=>{const id='seedr'+k+'_'+j;if(!M.agpo.some(p=>p.id===id)){M.agpo.push({id,re:'seed'+k,sala:SEED_T[k][0],x:r[1],pos:r[0],ap,at:base-k*3600000+(j+1)*600000});n++}}));
+ salvar('agpo');toast(n?n+' itens criados.':'Os tópicos iniciais já existem.');render()}
+const POS={f:'A favor',c:'Contra',p:'Pergunta',n:'Comentário'};
+const V={salas:vSalas,adm:vAdm,home:vHome,sala:vSala,post:vPost,novo:vNovo,novasala:vNovaSala,minhas:vMinhas,juri:vJuri,regras:vRegras};
+function navMark(){document.querySelectorAll('nav.nav [data-n]').forEach(b=>b.setAttribute('aria-current',b.dataset.n===S.v?'page':'false'))}
+function render(){const f=V[S.v]||vHome;const a=$('#app');const q=document.activeElement&&document.activeElement.id==='bq';
+ a.innerHTML=f();navMark();contaBtn();if(q){const e=$('#bq');if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(_){}}}}
+function ir(v,x){HIST.push({v:S.v,sala:S.sala,post:S.post});Object.assign(S,{v},x||{});render();window.scrollTo(0,0)}
+function voltar(){const h=HIST.pop();if(!h){S.v='home';render();return}Object.assign(S,h);render();window.scrollTo(0,0)}
+/* ---- ações ---- */
+function exigeLogin(){if(logado())return true;toast('Entre pela conta, no ícone 👤 do topo, para participar.');return false}
+let RETRY=null;
+function exigeApelido(b){if(apOk(apelido()))return true;RETRY=b||null;
+ $('#mdl').innerHTML=`<div class="mdl" role="dialog" aria-modal="true" aria-label="Escolha seu apelido"><div><h3 style="margin:0">Escolha seu apelido</h3><span class="muted">É ele que aparece nas suas publicações, no lugar do seu nome. Você pode mudar depois, em ⚙.</span><label class="sr" for="apm">Apelido</label><input id="apm" type="text" maxlength="24" placeholder="3 a 24 letras ou números" autocomplete="off"><button class="btn" data-act="apm">Salvar e continuar</button><button class="btn ghost" data-act="fecharm">Fechar</button></div></div>`;
+ setTimeout(()=>{const i=$('#apm');if(i)i.focus()},50);return false}
+let ult=0;function ritmo(){if(Date.now()-ult<15000){toast('Calma: espere alguns segundos entre uma publicação e outra.');return false}ult=Date.now();return true}
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ab){S.ab=S.ab||{};S.ab[t.dataset.ab]=t.open?1:0}},true);
+function publicar(p){M.agpo.push(p);salvar('agpo')}
+function modalDen(id){const m=$('#mdl');
+ m.innerHTML=`<div class="mdl" role="dialog" aria-modal="true" aria-label="Denunciar"><div><h3 style="margin:0">Denunciar conteúdo</h3><span class="muted">Qual regra foi violada? Usuários sorteados vão julgar.</span>${['Crime ou incentivo a crime','Discriminação (xenofobia, homofobia, racismo…)','Ameaça ou ofensa pessoal','Incentivo a suicídio','Golpe ou spam','Conteúdo sexual ou violento'].map(r=>`<button class="chip" data-denm="${esc(r)}|${esc(id)}" style="justify-content:flex-start;text-align:left;min-height:48px">${esc(r)}</button>`).join('')}<button class="btn ghost" data-act="fecharm">Fechar</button></div></div>`}
+function idade18(cb){if(lsg('ag_18',0)){cb();return}
+ $('#mdl').innerHTML=`<div class="mdl" role="dialog" aria-modal="true" aria-label="Só para maiores de 18 anos"><div><h3 style="margin:0">Só para maiores de 18 anos</h3><span>O Ágora tem debates sobre temas adultos, como política, economia e religião, e é só para quem tem 18 anos ou mais. Você confirma?</span><button class="btn" data-act="sim18">Tenho 18 anos ou mais</button><button class="btn ghost" data-act="nao18">Não tenho</button></div></div>`;PEND=cb}
+document.addEventListener('input',e=>{if(e.target.id==='bq'){S.q=e.target.value;clearTimeout(input.t);input.t=setTimeout(render,200)}});function input(){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[data-act]');if(!b)return;const d=b.dataset;
+ if(d.sala){S.ord='novo';return ir('sala',{sala:d.sala})}
+ if(d.top){S.pf='all';S.pos='n';return ir('post',{post:d.top})}
+ if(d.pf){S.pf=d.pf;return render()}
+ if(d.rto){S.rpTo=d.rto;render();const c=$('#cx');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});const t=$('#rt');if(t)t.focus();return}
+ if(d.rcancel){S.rpTo=null;return render()}
+ if(d.pos){S.pos=d.pos;document.querySelectorAll('[data-pos]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pos===d.pos?'true':'false'));return}
+ if(d.ord){S.ord=d.ord;return render()}
+ if(d.rx){if(!exigeLogin())return;const[k,id]=d.rx.split('|'),i=M.agrx.findIndex(r=>r.id===id&&r.k===k);if(i>=0)M.agrx.splice(i,1);else{const o=k==='u'?'n':k==='n'?'u':'';if(o)M.agrx=M.agrx.filter(r=>!(r.id===id&&r.k===o));M.agrx.push({id,k,at:Date.now()})}salvar('agrx');return render()}
+ if(d.den){if(!exigeLogin())return;return modalDen(d.den)}
+ if(d.denm){const[m,id]=d.denm.split('|');if(!M.agdn.some(x=>x.id===id)){M.agdn.push({id,m,at:Date.now()});salvar('agdn')}$('#mdl').innerHTML='';toast('Denúncia enviada. Obrigado.');return render()}
+ if(d.apagar){if(!confirm('Apagar este conteúdo?'))return;const id=d.apagar;M.agpo=M.agpo.filter(p=>p.id!==id&&p.re!==id&&p.rp!==id);salvar('agpo');if(S.v==='post'&&S.post===id)return voltar();return render()}
+ if(d.resp){if(!exigeLogin()||!exigeApelido(b))return;const t=(($('#rt')||{}).value||'').trim();if(t.length<2)return toast('Escreva a resposta.');if(!ritmo())return;
+  const pai=ALL.agpo.find(x=>x.id===d.resp),alvo=S.rpTo?ALL.agpo.find(x=>x.id===S.rpTo&&x.re===d.resp):null,rp=alvo?(alvo.rp||alvo.id):null,rn=alvo?(alvo.ap||'Anônimo'):'';return idade18(()=>{const o={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),re:d.resp,sala:pai?pai.sala:'',x:t.slice(0,2000),pos:S.pos||'n',ap:apelido(),at:Date.now()};if(rp){o.rp=rp;o.rn=rn;S.ab=S.ab||{};S.ab[rp]=1}publicar(o);S.pos='n';S.rpTo=null;toast('Resposta publicada.');render()})}
+ if(d.act==='semear')return semear();
+ if(d.adm){if(!ISADM)return;const[v,id]=d.adm.split('|');if(v==='r'&&!confirm('Remover este conteúdo do Ágora?'))return;MOD=MOD.filter(m=>m.id!==id);if(v!=='u')MOD.push({id,v,at:Date.now()});salvarMod();toast(v==='r'?'Removido.':v==='k'?'Mantido.':'Restaurado.');return render()}
+ if(d.jv){const[v,id]=d.jv.split('|');if(!exigeLogin())return;if(!M.agjv.some(x=>x.id===id)){M.agjv.push({id,v,at:Date.now()});salvar('agjv')}toast('Voto registrado.');return render()}
+ const a=d.act;if(!a)return;
+ if(a==='voltar'){$('#mdl').innerHTML='';return voltar()}
+ if(a==='inicio'){HIST=[];S.v='home';S.q='';render();return window.scrollTo(0,0)}
+ if(a==='regras')return ir('regras');
+ if(a==='salas')return ir('salas');
+ if(a==='juri')return ir('juri');
+ if(a==='minhas')return ir('minhas');
+ if(a==='adm'){if(!ISADM)return;return ir('adm')}
+ if(a==='novo'){if(!exigeLogin())return;return ir('novo')}
+ if(a==='novasala'){if(!exigeLogin())return;return ir('novasala')}
+ if(a==='fecharm'){$('#mdl').innerHTML='';return}
+ if(a==='sim18'){lss('ag_18',1);$('#mdl').innerHTML='';const c=PEND;PEND=null;if(c)c();return}
+ if(a==='nao18'){$('#mdl').innerHTML='';toast('O Ágora é só para maiores de 18 anos.');PEND=null;return}
+ if(a==='apm'){const v=(($('#apm')||{}).value||'').trim();if(!apOk(v))return toast('Use de 3 a 24 letras, números, espaço, ponto, traço ou sublinhado.');gravaAp(v);$('#mdl').innerHTML='';const r=RETRY;RETRY=null;if(r)setTimeout(()=>r.click(),0);return}
+ if(a==='gravarap'){const v=(($('#ap')||{}).value||'').trim();if(!apOk(v))return toast('Use de 3 a 24 letras, números, espaço, ponto, traço ou sublinhado.');gravaAp(v);return toast('Apelido salvo.')}
+ if(a==='publicar'){if(!exigeLogin()||!exigeApelido(b))return;const sala=$('#ns').value,t=$('#nt').value.trim(),x=$('#nx').value.trim(),f=$('#nf').value.trim();
+  if(t.length<5)return toast('O título precisa ter pelo menos 5 letras.');if(x.length<10)return toast('Explique melhor o seu ponto no texto.');if(f&&!linkOk(f))return toast('A fonte precisa ser um link que comece com http.');if(!ritmo())return;
+  return idade18(()=>{const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);publicar({id,sala,t:t.slice(0,120),x:x.slice(0,3000),fonte:f?linkOk(f):'',ap:apelido(),at:Date.now()});toast('Tópico publicado.');HIST.pop();ir('post',{post:id,sala})})}
+ if(a==='gravarsala'){const n=$('#sn').value.trim(),dd=$('#sd').value.trim();if(n.length<3)return toast('Dê um nome para a sala.');if(todasSalas().some(s=>norm(s.n)===norm(n)))return toast('Já existe uma sala com esse nome.');
+  const id='s'+Date.now().toString(36);M.agsl.push({id,nome:n.slice(0,40),desc:dd.slice(0,120),at:Date.now()});salvar('agsl');toast('Sala criada.');HIST.pop();return ir('sala',{sala:id})}
+});
+render();nuvem();
+})();
+</script></body></html>

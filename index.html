@@ -1,0 +1,115 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ágora Debates: debates organizados por tópico, sobre qualquer assunto</title>
+<meta name="description" content="Ágora Debates: um espaço aberto para debater qualquer assunto, com tópicos organizados, argumentos a favor e contra, apelido no lugar do nome e moderação feita por júri de usuários sorteados.">
+<link rel="canonical" href="https://agoradebate.com.br/">
+<meta property="og:type" content="website"><meta property="og:title" content="Ágora Debates"><meta property="og:description" content="Debates organizados por tópico, sobre qualquer assunto. Espaço aberto, regras claras, moderação por júri de usuários."><meta property="og:url" content="https://agoradebate.com.br/"><meta property="og:image" content="https://agoradebate.com.br/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F4F2FB" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F1320" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F4F2FB;--card:#FFFFFF;--ink:#1A1F2B;--muted:#585F73;--line:#E0DCEE;--pri:#3A3B9C;--acc:#E0A100;--soft:#EAEDF4;--shadow:0 1px 2px rgba(31,42,68,.06),0 10px 28px rgba(31,42,68,.09);--fd:'Sora',system-ui,sans-serif;--fb:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1320;--card:#181E31;--ink:#E9ECF4;--muted:#A3ACC0;--line:#283050;--pri:#8E8CF0;--acc:#F2BC2E;--soft:#20284A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb)}
+a{color:var(--pri)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .w{display:flex;align-items:center;gap:12px;min-height:60px}
+.lg{display:flex;align-items:center;gap:10px;font:800 20px var(--fd);color:var(--ink);text-decoration:none}
+.lg img{width:34px;height:34px;border-radius:9px}
+header nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+header nav a.l{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;border:0;background:linear-gradient(135deg,#3A3B9C,#6B3FB0);color:#fff;font:700 16px var(--fb);text-decoration:none;box-shadow:0 6px 16px rgba(58,59,156,.3);cursor:pointer}
+.btn.acc{background:linear-gradient(135deg,#FFC21A,#FF8A1F);color:#2A1500;box-shadow:0 6px 16px rgba(255,138,31,.35)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+.btn.gh{background:transparent;color:var(--pri);border:2px solid var(--pri);box-shadow:none}
+.hero{padding:44px 0 28px;display:grid;gap:28px;align-items:center}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700;color:var(--pri)}
+h1{font:800 clamp(30px,6vw,52px)/1.1 var(--fd);margin:12px 0;letter-spacing:-.8px}
+h1 em{font-style:normal;background:linear-gradient(120deg,#3A3B9C,#C2477F);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-color-scheme:dark){h1 em{background:linear-gradient(120deg,#8E8CF0,#F29BC1);-webkit-background-clip:text;background-clip:text}}
+.lead{font-size:19px;color:var(--muted);margin:0 0 20px;max-width:560px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px;display:grid;gap:12px;max-width:420px;width:100%;justify-self:center}
+.post{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:16px}
+.ph{display:flex;align-items:center;gap:10px;font-size:14px}.ph b{display:block;line-height:1.2}.ph div span{color:var(--muted);font-size:12.5px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px var(--fd)}
+.pill{margin-left:auto;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft)}
+.pt{font:700 16px/1.3 var(--fd)}.pf{display:flex;gap:14px;color:var(--muted);font-size:13.5px;font-weight:600}
+.lados{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft)}.lados i{display:block}
+section{padding:36px 0}
+h2{font:800 clamp(24px,4vw,34px)/1.2 var(--fd);margin:0 0 8px;letter-spacing:-.4px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:640px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:grid;gap:6px;align-content:start}
+.c i{font-style:normal;font-size:28px}.c h3{margin:0;font:700 18px var(--fd)}.c p{margin:0;color:var(--muted);font-size:15.5px}
+.salas{display:flex;gap:10px;flex-wrap:wrap}.salas span{padding:9px 16px;border-radius:999px;border:2px solid var(--c);background:var(--card);font-weight:600;font-size:15px}
+.aberto{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.aberto h2{font-size:24px}.aberto p{margin:6px 0;color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:12px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--soft);font-weight:800;flex:0 0 auto}
+details[open] summary::before{content:"−"}
+details p{margin:0 0 14px;color:var(--muted)}
+.cta{text-align:center;padding:44px 0}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom));color:var(--muted);font-size:14.5px}
+footer .w{display:grid;gap:8px}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding-top:64px}}
+@media (max-width:520px){header nav a.l{display:none}}
+</style></head><body>
+<header><div class="w"><a class="lg" href="./"><img src="logo.svg" alt="" width="34" height="34">Ágora Debates</a><nav><a class="l" href="#como">Como funciona</a><a class="l" href="#regras">Regras</a><a class="btn sm" href="app/">Entrar</a></nav></div></header>
+<main>
+<div class="w">
+<div class="hero">
+ <div>
+  <span class="tag">Grátis · só para maiores de 18 anos</span>
+  <h1>Debata qualquer assunto, <em>organizado por tópico</em></h1>
+  <p class="lead">No Ágora Debates cada conversa é uma pergunta, com argumentos a favor e contra, fontes e respostas organizadas. Você usa um apelido, e o júri de usuários sorteados cuida da moderação.</p>
+  <div class="row"><a class="btn acc" href="app/">Entrar no Ágora</a><a class="btn gh" href="#como">Como funciona</a></div>
+ </div>
+ <div class="mock" aria-hidden="true">
+  <div class="post"><div class="ph"><span class="av" style="background:#5B4BD6">M</span><div><b>Marina</b><span>há 1 h</span></div><span class="pill">🏛️ Política</span></div><div class="pt">Voto obrigatório: manter ou acabar?</div><div class="lados"><i style="flex:5;background:#2E7D5B"></i><i style="flex:4;background:#B5651D"></i></div><div class="pf"><span>5 a favor</span><span>4 contra</span><span>💬 12</span></div></div>
+  <div class="post"><div class="ph"><span class="av" style="background:#1E9E5A">P</span><div><b>Paulo</b><span>há 3 h</span></div><span class="pill">📈 Economia</span></div><div class="pt">Os juros altos protegem ou atrapalham o Brasil?</div><div class="pf"><span>💬 8</span><span>👍 21</span><span>🔗 fonte</span></div></div>
+ </div>
+</div>
+</div>
+
+<section id="como"><div class="w">
+ <h2>Como funciona</h2><p class="sub">Menos barulho, mais argumento. Tudo que você precisa para entender os dois lados de um assunto.</p>
+ <div class="g">
+  <div class="c"><i aria-hidden="true">🗂️</i><h3>Tópicos, não feed</h3><p>Cada assunto é uma página própria, com a pergunta, os argumentos e as fontes juntos e fáceis de achar.</p></div>
+  <div class="c"><i aria-hidden="true">⚖️</i><h3>Dois lados à vista</h3><p>Cada resposta é marcada como a favor, contra, pergunta ou comentário, e o tópico mostra quantas há de cada.</p></div>
+  <div class="c"><i aria-hidden="true">🎭</i><h3>Apelido, não nome</h3><p>A conversa fica no assunto, não na pessoa. Seu nome e seu endereço não aparecem para ninguém.</p></div>
+  <div class="c"><i aria-hidden="true">🧑‍⚖️</i><h3>Júri popular</h3><p>Usuários sorteados ao acaso julgam só se as regras foram violadas, sem olhar se concordam com a opinião.</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2>Salas para todo assunto</h2><p class="sub">Economia, política, mundo, leis, ciência, sociedade e conversa livre. Se não achou a sua, crie uma sala.</p>
+ <div class="salas"><span style="--c:#1E9E5A">📈 Economia do Brasil</span><span style="--c:#5B4BD6">🏛️ Política do Brasil</span><span style="--c:#0E9AA7">🌍 Relações internacionais</span><span style="--c:#E09B00">💱 Economia mundial</span><span style="--c:#9B3FB5">⚖️ Leis e justiça</span><span style="--c:#1A8FE0">🔬 Ciência e tecnologia</span><span style="--c:#E8604A">🧭 Sociedade e cultura</span><span style="--c:#5F6B85">💬 Conversa livre</span></div>
+</div></section>
+
+<section id="regras"><div class="w"><div class="aberto">
+ <h2>Espaço aberto, regras claras</h2>
+ <p>Cada pessoa fala dentro da sua liberdade de expressão, a Justiça decide o que deve sair do ar e o Ágora cumpre as duas coisas. Não julgamos pessoas nem ideias: o júri só confere se as regras foram violadas.</p>
+ <p>A liberdade de expressão tem os limites da lei. Não são permitidos crime, discriminação, ameaça, ofensa pessoal, incentivo a suicídio, conteúdo sexual explícito ou violento e participação de menores. O apelido não protege crime.</p>
+ <p><a href="termos.html">Ler os Termos de uso e a privacidade</a></p>
+</div></div></section>
+
+<section><div class="w">
+ <h2>Perguntas frequentes</h2><p class="sub"></p>
+ <details><summary>Preciso pagar?</summary><p>Não. O Ágora Debates é grátis.</p></details>
+ <details><summary>Quem modera o conteúdo?</summary><p>Conteúdos denunciados são julgados por usuários sorteados ao acaso, que decidem só se as regras foram violadas. A administração também pode remover conteúdo e suspender contas que descumprirem as regras, e o Ágora cumpre qualquer ordem da Justiça.</p></details>
+ <details><summary>Aparece meu nome verdadeiro?</summary><p>Não. Você escolhe um apelido, e é ele que aparece nas suas publicações. Seu nome e seu endereço não aparecem para as outras pessoas.</p></details>
+ <details><summary>Posso criar uma sala sobre qualquer tema?</summary><p>Sim, desde que siga as regras. Salas que as violarem podem ser denunciadas e retiradas.</p></details>
+ <details><summary>Menores de idade podem usar?</summary><p>Não. O Ágora Debates é só para quem tem 18 anos ou mais.</p></details>
+ <details><summary>Dá para instalar no celular?</summary><p>Sim. Abra o app no Chrome (Android) ou no Safari (iPhone) e use a opção de adicionar à tela inicial. O ícone fica no celular como qualquer aplicativo.</p></details>
+</div></section>
+
+<div class="w cta"><h2>Pronto para entrar na conversa?</h2><p class="sub" style="margin:0 auto 18px">É só escolher um apelido e participar.</p><a class="btn acc" href="app/">Entrar no Ágora</a></div>
+</main>
+<footer><div class="w"><span><b>Ágora Debates</b> · debates organizados por tópico, sobre qualquer assunto.</span><span><a href="termos.html">Termos de uso e privacidade</a> · Contato: <a href="mailto:prumo91@yahoo.com">prumo91@yahoo.com</a></span></div></footer>
+</body></html>
