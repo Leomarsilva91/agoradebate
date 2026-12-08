@@ -73,7 +73,8 @@
   }
   function uid() { var u = ls('g', KI); if (!u) { u = 'l' + Math.random().toString(36).slice(2, 10); ls('s', KI, u); } return u; }
   /* ---- conta deste aparelho (versão de teste; o login de verdade vem no lançamento) ---- */
-  function logado() { if (window.IA_LOGIN_PROPRIO) return true; var c = ls('g', 'ia_conta'); if (c === '1') return true; if (c === '0') return false; return !!ls('g', KI); }
+  /* conta só vale se for de verdade (Google ou e-mail e senha); a antiga conta "só neste aparelho" não entra mais */
+  function logado() { if (window.IA_LOGIN_PROPRIO) return true; return ls('g', 'ia_conta') === '1' && ls('g', 'ia_google') === '1'; }
   function hoje() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function gastaVisita() { var v = (ls('g', 'ia_gq') || '').split('|'), n = v[0] === hoje() ? +v[1] || 0 : 0; if (n >= 3) return false; ls('s', 'ia_gq', hoje() + '|' + (n + 1)); return true; }
   function entrar(msg) {
@@ -84,7 +85,9 @@
     d.querySelector('.m').textContent = msg || 'Entre para salvar seus dados e participar.';
     document.body.appendChild(d);
     var f = d.querySelector('form'), ap = f.querySelector('#ia-ap'), em = f.querySelector('#ia-em'), e = f.querySelector('.e');
-    f.querySelector('#ia-18').checked = ls('g', 'ia_18') === '1'; ap.value = ls('g', 'ia_nome') || ''; em.value = ls('g', 'ia_email') || ''; ap.focus();
+    f.querySelector('#ia-18').checked = ls('g', 'ia_18') === '1'; ap.value = ls('g', 'ia_nome') || ''; em.value = ls('g', 'ia_email') || '';
+    /* todos os apps: só conta de verdade (Google ou e-mail e senha); some a conta "só neste aparelho" */
+    if (window.IA_SO_EMAIL !== 0) { [ap.closest('label'), em.closest('label'), f.querySelector('button:not([type])')].forEach(function (x) { if (x) x.style.display = 'none'; }); Array.prototype.forEach.call(f.querySelectorAll('span'), function (x) { if (/neste aparelho/.test(x.textContent)) x.style.display = 'none'; }); f.querySelector('#ia-se').focus(); } else ap.focus();
     f.querySelector('[data-fechar]').onclick = function () { d.remove(); };
     f.querySelector('#ia-g').onclick = function () { if (!f.querySelector('#ia-18').checked) { e.textContent = 'Marque que você tem 18 anos ou mais para continuar.'; return; } ls('s', 'ia_18', '1'); var b = this; var apv = String(ap.value || '').replace(/[<>]/g, '').trim(); if (apv) ls('s', 'ia_nome', apv.slice(0, 20)); b.disabled = true; b.lastChild.textContent = 'Abrindo o Google…'; e.textContent = ''; google().catch(function (er) { b.disabled = false; b.lastChild.textContent = 'Entrar com Google'; var c = String(er && er.code || ''); e.textContent = /unauthorized-domain/.test(c) ? 'O endereço do app ainda não foi autorizado no Firebase (Authentication › Configurações › Domínios autorizados).' : /operation-not-allowed/.test(c) ? 'O login com Google ainda não foi ligado no Firebase (Authentication › Sign-in method › Google).' : /popup-closed|cancelled/.test(c) ? 'Login cancelado.' : 'Não consegui entrar com o Google agora (' + (c || 'erro') + ').'; }); };
     var se = f.querySelector('#ia-se'), ss = f.querySelector('#ia-ss'), msgSenha = function (er) { var c = String(er && er.code || ''); return /operation-not-allowed/.test(c) ? 'O login por e-mail e senha ainda não foi ligado no Firebase (Authentication › Sign-in method › E-mail/senha).' : /invalid-email/.test(c) ? 'Esse e-mail não parece certo.' : /email-already-in-use/.test(c) ? 'Esse e-mail já tem conta. Toque em Entrar ou em Esqueci a senha.' : /weak-password/.test(c) ? 'Senha fraca: use ao menos 8 caracteres, com letras e números.' : /user-not-found|wrong-password|invalid-credential|invalid-login/.test(c) ? 'E-mail ou senha incorretos. Se esqueceu, toque em Esqueci a senha.' : /too-many-requests/.test(c) ? 'Muitas tentativas. Espere alguns minutos e tente de novo.' : /network/.test(c) ? 'Sem internet agora. Tente de novo.' : 'Não consegui entrar agora (' + (c || 'erro') + ').'; },
@@ -118,13 +121,14 @@
     };
     f.onsubmit = function (ev) {
       ev.preventDefault();
+      if (window.IA_SO_EMAIL !== 0) { porSenha(false); return; }
       var a = ap.value.trim(), m = em.value.trim();
       if (a.length < 2 || /https?:|www\.|\d{8}/i.test(a)) { e.textContent = 'Escolha um apelido de 2 a 20 letras, sem telefone nem link.'; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { e.textContent = 'Digite um e-mail válido.'; return; }
       ls('s', 'ia_nome', a); ls('s', 'ia_email', m); ls('s', 'ia_conta', '1'); uid(); location.reload();
     };
   }
-  function sair() { ls('s', 'ia_conta', '0'); if (ls('g', 'ia_google') === '1') { ls('r', 'ia_google'); try { if (window.firebase && firebase.auth) return firebase.auth().signOut().then(function () { location.reload(); }, function () { location.reload(); }); } catch (_) {} } location.reload(); }
+  function sair() { ls('s', 'ia_conta', '0'); ls('r', 'ia_foto'); if (ls('g', 'ia_google') === '1') { ls('r', 'ia_google'); try { if (window.firebase && firebase.auth) return firebase.auth().signOut().then(function () { location.reload(); }, function () { location.reload(); }); } catch (_) {} } location.reload(); }
   function gOk(u) { if (!u) return; var nm = String(u.displayName || '').trim().split(/\s+/)[0] || String(u.email || '').split('@')[0].replace(/[^A-Za-zÀ-ÿ]/g, '') || ''; if (!ls('g', 'ia_nome') && nm) ls('s', 'ia_nome', nm.slice(0, 20)); if (u.email) ls('s', 'ia_email', u.email); ls('s', 'ia_conta', '1'); ls('s', 'ia_google', '1'); }
   function google() {
     return fbIni().then(function () {
@@ -192,8 +196,58 @@
     document.head.appendChild(st);
   }
   stl();
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-iaauth]'); if (!b) return; e.preventDefault(); e.stopPropagation(); logado() ? sair() : entrar(); }, true);
-  window.IA_AUTH = { logado: logado, entrar: entrar, sair: sair, nome: function () { return ls('g', 'ia_nome') || ''; }, email: function () { return ls('g', 'ia_email') || ''; } };
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-iaauth]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (!logado()) return entrar(); if (confirm('Você está na sua conta. Quer sair dela neste aparelho?')) sair(); }, true);
+  /* ---- foto de perfil: reduz para 192x192 (fica leve) e guarda na conta, só o dono vê ---- */
+  function fotoOk(f) { return typeof f === 'string' && f.length < 90000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f); }
+  function reduzFoto(file) {
+    return new Promise(function (ok, no) {
+      if (!file || !/^image\//.test(file.type || '')) return no(new Error('tipo'));
+      var r = new FileReader();
+      r.onload = function () { var im = new Image(); im.onload = function () { var z = 192, c = document.createElement('canvas'); c.width = c.height = z; var s = Math.min(im.width, im.height); c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, z, z); var q = .82, d = c.toDataURL('image/jpeg', q); while (d.length > 85000 && q > .4) { q -= .12; d = c.toDataURL('image/jpeg', q); } ok(d); }; im.onerror = no; im.src = r.result; };
+      r.onerror = no; r.readAsDataURL(file);
+    });
+  }
+  window.IA_FOTO = { reduz: reduzFoto, ok: fotoOk };
+  function perfilRef() { if (!window.firebase || !firebase.auth || !firebase.firestore) return null; var u = firebase.auth().currentUser; if (!u || u.isAnonymous) return null; return firebase.firestore().doc('apps/geral/data/users/' + u.uid + '/perfil'); }
+  function avisaPerfil() { try { window.dispatchEvent(new Event('ia-perfil')); } catch (_) {} }
+  /* foto mostrada para quem negocia com a pessoa (compra compartilhada, Leva Junto): só se ela deixar marcado */
+  var pubOn = function () { return ls('g', 'ia_fotopub') !== '0'; }, PUBC = {}, PUBP = {};
+  function pubRef(u) { return firebase.firestore().doc('apps/geral/pfpub/' + u); }
+  function gravaPub() { try { var u = firebase.auth().currentUser; if (!u || u.isAnonymous) return; var f = ls('g', 'ia_foto'); if (pubOn() && fotoOk(f)) { PUBC[u.uid] = f; pubRef(u.uid).set({ f: f, at: Date.now() }).catch(function () {}); } else { PUBC[u.uid] = ''; pubRef(u.uid).delete().catch(function () {}); } } catch (_) {} }
+  function gravaPerfil() { fbIni().then(function () { gravaPub(); var r = perfilRef(); if (r) return r.set({ f: ls('g', 'ia_foto') || '', nome: ls('g', 'ia_nome') || '', at: Date.now() }); }).catch(function () {}); }
+  function fotoPub(uid) {
+    if (!uid) return Promise.resolve(''); if (PUBC[uid] !== undefined) return Promise.resolve(PUBC[uid]); if (PUBP[uid]) return PUBP[uid];
+    PUBP[uid] = fbIni().then(function () { if (!window.firebase || !firebase.firestore || !firebase.auth().currentUser) return null; return pubRef(uid).get(); }).then(function (d) { var f = d && d.exists ? (d.data() || {}).f : ''; PUBC[uid] = fotoOk(f) ? f : ''; if (PUBC[uid]) { clearTimeout(fotoPub.t); fotoPub.t = setTimeout(function () { try { window.dispatchEvent(new Event('ia-fotopub')); } catch (_) {} }, 120); } return PUBC[uid]; }).catch(function () { setTimeout(function () { delete PUBP[uid]; }, 60000); return ''; });
+    return PUBP[uid];
+  }
+  /* bolinha com a foto de outra pessoa (pelo código da conta); sem foto, a primeira letra do nome */
+  function avUid(uid, nome, z) { z = z || 32; var me = null; try { me = firebase.auth().currentUser; } catch (_) {} var f = me && me.uid === uid ? (fotoOk(ls('g', 'ia_foto')) && pubOn() ? ls('g', 'ia_foto') : '') : PUBC[uid]; if (f === undefined) { fotoPub(uid); f = ''; } var n = String(nome || '?').trim(); return f ? '<span role="img" aria-label="Foto de ' + esc3(n) + '" style="flex:none;display:inline-block;width:' + z + 'px;height:' + z + 'px;border-radius:50%;background:#ddd url(' + f + ') center/cover;vertical-align:middle"></span>' : '<span aria-hidden="true" style="flex:none;display:inline-grid;place-items:center;width:' + z + 'px;height:' + z + 'px;border-radius:50%;background:#2e6b4f;color:#fff;font:700 ' + Math.round(z * .45) + 'px system-ui,sans-serif;vertical-align:middle">' + esc3(n.charAt(0).toUpperCase()) + '</span>'; }
+  function lePerfil() { if (!logado()) return; fbIni().then(function () { var r = perfilRef(); return r ? r.get() : null; }).then(function (d) { if (!d || !d.exists) return; var o = d.data() || {}, mud = false; if (fotoOk(o.f) && o.f !== ls('g', 'ia_foto')) { ls('s', 'ia_foto', o.f); mud = true; } if (o.f === '' && ls('g', 'ia_foto')) { ls('r', 'ia_foto'); mud = true; } if (o.nome && typeof o.nome === 'string' && o.nome !== ls('g', 'ia_nome')) { ls('s', 'ia_nome', o.nome.slice(0, 30)); mud = true; } if (mud) avisaPerfil(); if (fotoOk(ls('g', 'ia_foto')) && pubOn()) gravaPub(); }).catch(function () {}); }
+  setTimeout(lePerfil, 1500);
+  function esc3(x) { return String(x || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bola(tam) { var f = ls('g', 'ia_foto'), n = (ls('g', 'ia_nome') || ls('g', 'ia_email') || '?').trim(); return fotoOk(f) ? '<span style="display:block;width:' + tam + 'px;height:' + tam + 'px;border-radius:50%;background:#ddd url(' + f + ') center/cover"></span>' : '<span style="display:grid;place-items:center;width:' + tam + 'px;height:' + tam + 'px;border-radius:50%;background:#2e6b4f;color:#fff;font:700 ' + Math.round(tam * .45) + 'px system-ui,sans-serif">' + esc3(n.charAt(0).toUpperCase()) + '</span>'; }
+  /* tela de perfil igual para todos os apps; opts.botoes = [{t:'texto', a:'atributos extras'}] */
+  function perfil(opts) {
+    opts = opts || {}; if (!logado()) return entrar(); var old = document.getElementById('ia-perfil'); if (old) old.remove();
+    var d = document.createElement('div'); d.id = 'ia-perfil';
+    d.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482000;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;font:16px system-ui,sans-serif';
+    var B = 'min-height:48px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;';
+    function monta() {
+      var f = ls('g', 'ia_foto');
+      d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Minha conta" style="background:#fff;color:#111;border-radius:18px;padding:18px;max-width:380px;width:100%;max-height:90vh;overflow:auto;display:grid;gap:10px"><b style="font-size:18px">Minha conta</b><div style="display:grid;justify-items:center;gap:8px">' + bola(96) + '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><label style="' + B + 'display:inline-flex;align-items:center;padding:0 14px;border:1.5px solid #2e6b4f;color:#2e6b4f;background:#fff">📷 ' + (fotoOk(f) ? 'Trocar foto' : 'Colocar foto') + '<input type="file" accept="image/*" id="ia-pf-arq" style="position:absolute;left:-9999px"></label>' + (fotoOk(f) ? '<button type="button" id="ia-pf-tira" style="' + B + 'padding:0 14px;border:1.5px solid #bbb;background:#fff;color:#111">Tirar foto</button>' : '') + '</div><span id="ia-pf-msg" style="font-size:13px;color:#2e6b4f;min-height:1px"></span></div><label style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" id="ia-pf-pub"' + (pubOn() ? ' checked' : '') + ' style="width:22px;height:22px;flex:none;margin-top:1px"><span>Mostrar minha foto para as pessoas com quem eu negociar (compra compartilhada, Leva Junto). Isso passa mais confiança.</span></label><label style="display:grid;gap:4px;font-weight:600;font-size:14px">Como quer ser chamado<input id="ia-pf-nome" maxlength="30" value="' + esc3(ls('g', 'ia_nome') || '') + '" style="font:inherit;border:1.5px solid #bbb;border-radius:10px;padding:10px"></label><button type="button" id="ia-pf-salva" style="' + B + 'border:0;background:#2e6b4f;color:#fff">Salvar nome</button>' + (ls('g', 'ia_email') ? '<span style="font-size:13px;color:#555;word-break:break-all">' + esc3(ls('g', 'ia_email')) + ' · só você vê</span>' : '') + '<span style="font-size:13px;color:#2e6b4f">✓ Seus dados ficam salvos na sua conta</span>' + (opts.botoes || []).map(function (b) { return '<button type="button" data-ia-pf-fecha="1" ' + (b.a || '') + ' style="' + B + 'border:1.5px solid #bbb;background:#fff;color:#111">' + esc3(b.t) + '</button>'; }).join('') + '<button type="button" id="ia-pf-sair" style="' + B + 'border:1.5px solid #b3261e;background:#fff;color:#b3261e">Sair da conta</button><button type="button" data-ia-pf-fecha="1" style="' + B + 'border:0;background:#222;color:#fff">Fechar</button></div>';
+      var msg = d.querySelector('#ia-pf-msg');
+      d.querySelector('#ia-pf-arq').onchange = function () { var fl = this.files && this.files[0]; if (!fl) return; msg.textContent = 'Preparando a foto…'; reduzFoto(fl).then(function (x) { ls('s', 'ia_foto', x); gravaPerfil(); avisaPerfil(); monta(); d.querySelector('#ia-pf-msg').textContent = 'Foto salva ✓'; }).catch(function () { msg.style.color = '#b3261e'; msg.textContent = 'Não consegui usar essa imagem. Tente outra foto.'; }); };
+      d.querySelector('#ia-pf-pub').onchange = function () { ls('s', 'ia_fotopub', this.checked ? '1' : '0'); gravaPerfil(); avisaPerfil(); };
+      var t = d.querySelector('#ia-pf-tira'); if (t) t.onclick = function () { ls('r', 'ia_foto'); gravaPerfil(); avisaPerfil(); monta(); };
+      d.querySelector('#ia-pf-salva').onclick = function () { var v = d.querySelector('#ia-pf-nome').value.replace(/[<>]/g, '').trim(); if (v.length < 2) { msg.style.color = '#b3261e'; msg.textContent = 'Escreva pelo menos 2 letras.'; return; } ls('s', 'ia_nome', v.slice(0, 30)); gravaPerfil(); avisaPerfil(); monta(); d.querySelector('#ia-pf-msg').textContent = 'Nome salvo ✓'; };
+      d.querySelector('#ia-pf-sair').onclick = function () { if (confirm('Sair da sua conta neste aparelho?')) sair(); };
+      Array.prototype.forEach.call(d.querySelectorAll('[data-ia-pf-fecha]'), function (b) { b.addEventListener('click', function () { setTimeout(function () { d.remove(); }, 0); }); });
+    }
+    d.addEventListener('click', function (e) { if (e.target === d) d.remove(); });
+    monta(); document.body.appendChild(d);
+  }
+  function setFoto(f) { if (fotoOk(f)) ls('s', 'ia_foto', f); else ls('r', 'ia_foto'); gravaPerfil(); avisaPerfil(); }
+  window.IA_AUTH = { logado: logado, entrar: entrar, sair: sair, perfil: perfil, bola: bola, setFoto: setFoto, avUid: avUid, fotoPub: fotoPub, foto: function () { var f = ls('g', 'ia_foto'); return fotoOk(f) ? f : ''; }, nome: function () { return ls('g', 'ia_nome') || ''; }, email: function () { return ls('g', 'ia_email') || ''; } };
   var user = {
     isOwner: async function () { return isAdm() || await admMail(); },
     canEdit: async function () { return isAdm() || await admMail(); },
@@ -253,7 +307,7 @@
 
   /* ---- banco de dados na nuvem (Firebase), para compartilhar metas, comunidade, bate-papo e pontos entre aparelhos ---- */
   var FBV = '10.12.5', FBP = null, FBU = null;
-  function appNome() { if (window.APP_NOME) return String(window.APP_NOME); var s = location.pathname.split('/').filter(Boolean); if (s.length && s[s.length - 1].indexOf('.') >= 0) s.pop(); return (s.pop() || 'app').toLowerCase().replace(/[^a-z0-9-]/g, ''); }
+  function appNome() { var s = location.pathname.split('/').filter(Boolean); if (s.length && s[s.length - 1].indexOf('.') >= 0) s.pop(); return (s.pop() || 'app').toLowerCase().replace(/[^a-z0-9-]/g, ''); }
   function js(src) { return new Promise(function (ok, no) { var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
   function fbIni() {
     if (FBP) return FBP;
